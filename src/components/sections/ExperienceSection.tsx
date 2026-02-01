@@ -11,13 +11,25 @@ const experiences = [
     company: "Everbank",
     period: "05/2025 – Present",
     location: "Charlotte, NC, United States",
-    description: "Engineered and maintained robust ETL pipelines to support FIS domestic deposit systems, ensuring high-availability data feeds for real-time reconciliation, compliance tracking, and financial reporting.",
+    description: "Act as a Senior Data/ETL Developer supporting enterprise-level applications using Talend, UNIX, SQL, and TWS—delivering scalable data integration solutions with outcomes such as 30% improved processing speed, 40% reduced latency, 60% reduced manual effort, and 99.9% data accuracy.",
     achievements: [
-      "FIS Domestic Deposits: Engineered and maintained robust ETL pipelines to support FIS domestic deposit systems, ensuring high-availability data feeds for real-time reconciliation, compliance tracking, and financial reporting across internal banking applications",
-      "Contact Center WFM: Designed scalable data integration solutions for Contact Center Workforce Management platforms, enabling predictive staffing by aggregating historical call volumes, agent metrics, and scheduling data across multi-channel systems",
-      "Contact Center Analytics: Developed automated ETL workflows to consolidate and cleanse interaction logs, reducing manual reporting efforts by 60% and enhancing executive visibility into call resolution KPIs"
+      "Own end-to-end project delivery, from requirement analysis and design through development, testing, deployment, and post-production support—ensuring 99%+ pipeline reliability and 99.9% data accuracy & integrity.",
+      "Partner closely with Business Analysts (BA) to understand business requirements, translate them into technical specifications, and accelerate development cycles by 25% through strong source-to-target and technical design alignment.",
+      "Collaborate with Work Allocation / QA (WA) teams to define test strategies, support system and UAT testing, and ensure defect-free releases—maintaining 99% pipeline accuracy & reliability.",
+      "Lead development efforts for critical initiatives such as the Customer Opt-Out Compliance Project, enabling customers to opt out of communications via mail, email, and phone, while reducing manual reporting effort by 60% through automation and standardization.",
+      "Design and implement robust ETL workflows to process customer preference data accurately and efficiently across multiple downstream systems—improving processing speed by 30% and reducing job failures by 20% through performance tuning and resilient design.",
+      "Develop, optimize, and maintain complex SQL queries and UNIX scripts to support data transformations, validations, and reconciliations—enhancing reporting accuracy by 25% through optimized query logic and validation checks.",
+      "Schedule, monitor, and troubleshoot batch jobs using TWS, ensuring SLA compliance—implementing automation patterns that cut manual effort by 60% and reduced batch time by 35%.",
+      "Improve end-to-end data timeliness by implementing tuning and optimization practices that reduced data latency by 40% and improved throughput across critical workflows.",
+      "Perform root cause analysis for production issues and implement long-term fixes to prevent recurrence—supporting stable operations and sustained data quality (99.9% accuracy & integrity).",
+      "Ensure data integrity, performance optimization, and error handling across all data pipelines—driving measurable outcomes such as 30% faster processing and 40% lower latency where applicable.",
+      "Provide technical guidance and mentoring to junior developers, promoting best practices, coding standards, and efficient development methodologies.",
+      "Participate in design reviews, code reviews, and architectural discussions—strengthening collaboration practices that helped resolve 95% of merge conflicts and improve cross-team delivery flow.",
+      "Work closely with cross-functional teams including product, compliance, QA, and operations to deliver reliable and compliant data solutions.",
+      "Support release planning, change management, and production deployments, ensuring minimal business disruption.",
+      "Proactively identify opportunities for process improvement, automation, and performance tuning within existing ETL and batch frameworks—replicating outcomes such as 60% less manual effort and 35% faster batch cycles."
     ],
-    technologies: ["ETL Pipelines", "FIS Systems", "Data Integration", "Workforce Management", "Contact Center Analytics", "Real-time Reconciliation"]
+    technologies: ["Talend", "UNIX", "SQL", "TWS", "ETL Pipelines", "Data Integration", "Performance Tuning", "UAT/QA"]
   },
   {
     title: "Software Engineer III",

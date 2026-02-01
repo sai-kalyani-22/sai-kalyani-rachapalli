@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Send } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -31,11 +31,6 @@ const emailHref = `mailto:${emailAddress}`;
 
 export const ContactSection = () => {
   const { toast } = useToast();
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: ""
-  });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Decode email for display
@@ -58,27 +53,40 @@ export const ContactSection = () => {
     }
   ], [decodedEmail]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission (replace with actual backend call later)
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    try {
+      const form = e.currentTarget;
+      const formData = new FormData(form);
 
-    toast({
-      title: "Message sent!",
-      description: "Thank you for reaching out. I'll get back to you soon."
-    });
+      const response = await fetch("https://formspree.io/f/xzdvenal", {
+        method: "POST",
+        body: formData,
+        headers: {
+          Accept: "application/json"
+        }
+      });
 
-    setFormData({ name: "", email: "", message: "" });
-    setIsSubmitting(false);
-  };
+      if (!response.ok) {
+        throw new Error("Formspree submission failed");
+      }
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({
-      ...prev,
-      [e.target.name]: e.target.value
-    }));
+      toast({
+        title: "Message sent!",
+        description: "Thank you for reaching out. I'll get back to you soon."
+      });
+
+      form.reset();
+    } catch {
+      toast({
+        title: "Message not sent",
+        description: "Something went wrong. Please try again in a moment."
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -143,8 +151,6 @@ export const ContactSection = () => {
                     id="name"
                     name="name"
                     placeholder="Your name"
-                    value={formData.name}
-                    onChange={handleChange}
                     required
                   />
                 </div>
@@ -156,8 +162,6 @@ export const ContactSection = () => {
                     name="email"
                     type="email"
                     placeholder="your.email@example.com"
-                    value={formData.email}
-                    onChange={handleChange}
                     required
                   />
                 </div>
@@ -169,8 +173,6 @@ export const ContactSection = () => {
                     name="message"
                     placeholder="Your message..."
                     rows={5}
-                    value={formData.message}
-                    onChange={handleChange}
                     required
                   />
                 </div>
